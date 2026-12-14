@@ -43,7 +43,7 @@ Utils/       pengolahan teks Jepang
    (centang *Copy items if needed* dan target aplikasi).
 3. Tekan **⌘ R**.
 
-`kamus.sqlite` tidak disimpan di git karena ukurannya melebihi batas 100 MB GitHub jadi silahkan buat sendiri jika ingin menggunakan repository ini.
+`kamus.sqlite` tidak disimpan di git karena ukurannya melebihi batas 100 MB GitHub.
 
 ## Sumber data
 
