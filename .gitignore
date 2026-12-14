@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.xcarchive
+
+# Database besar, dibagikan lewat Releases
+*.sqlite
+*.zip
