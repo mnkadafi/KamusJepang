@@ -7,9 +7,11 @@
 
 
 import AppKit
+import SwiftUI
 
 final class MenuBarController: NSObject {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private var shortcutWindow: NSWindow?
 
     override init() {
         super.init()
@@ -18,6 +20,9 @@ final class MenuBarController: NSObject {
         icon?.isTemplate = false
         item.button?.image = icon
         buildMenu()
+        NotificationCenter.default.addObserver(forName: .shortcutChanged, object: nil, queue: .main) { [weak self] _ in
+            self?.buildMenu()
+        }
     }
 
     private func buildMenu() {
@@ -35,9 +40,26 @@ final class MenuBarController: NSObject {
         }
 
         menu.addItem(.separator())
+        let shortcutItem = NSMenuItem(title: "Shortcut: \(Shortcut.saved.display)",
+                                      action: #selector(openShortcut), keyEquivalent: "")
+        shortcutItem.target = self
+        menu.addItem(shortcutItem)
         menu.addItem(NSMenuItem(title: "Exit", action: #selector(NSApplication.terminate(_:)),
                                 keyEquivalent: "q"))
         item.menu = menu
+    }
+    
+    @objc private func openShortcut() {
+        if shortcutWindow == nil {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: ShortcutView()))
+            window.title = "Shortcut"
+            window.styleMask = [.titled, .closable]
+            window.isReleasedWhenClosed = false
+            shortcutWindow = window
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        shortcutWindow?.center()
+        shortcutWindow?.makeKeyAndOrderFront(nil)
     }
 
     @objc private func choose(_ sender: NSMenuItem) {

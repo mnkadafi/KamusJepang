@@ -29,7 +29,6 @@ final class SearchPanel: NSPanel {
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var menuBar: MenuBarController?
     private var panel: SearchPanel!
-    private var hotKey: EventHotKeyRef?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)   // tanpa ikon di Dock
@@ -47,25 +46,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NotificationCenter.default.addObserver(self, selector: #selector(toggle),
                                                name: .togglePanel, object: nil)
         menuBar = MenuBarController()
-        registerHotKey()
+        HotKeyService.shared.register(Shortcut.saved)
         toggle()
-    }
-
-    // Tombol pintas: Option + Spasi.
-    // Mau Command + Spasi? Ganti optionKey jadi cmdKey (matikan dulu shortcut Spotlight).
-    private func registerHotKey() {
-        var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard),
-                                 eventKind: UInt32(kEventHotKeyPressed))
-        InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
-            DispatchQueue.main.async {
-                NotificationCenter.default.post(name: .togglePanel, object: nil)
-            }
-            return noErr
-        }, 1, &spec, nil, nil)
-
-        RegisterEventHotKey(UInt32(kVK_Space), UInt32(cmdKey),
-                            EventHotKeyID(signature: 0x4B4D5553, id: 1),
-                            GetApplicationEventTarget(), 0, &hotKey)
     }
 
     @objc private func toggle() {
