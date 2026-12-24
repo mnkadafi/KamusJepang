@@ -3,6 +3,11 @@
 Kamus Jepang ↔ Indonesia / Inggris untuk macOS yang berjalan **offline**.
 Tekan **⌥ Option + Spasi**, ketik, dan artinya langsung muncul.
 
+<img width="360" height="330" alt="Screenshot 2026-12-14 at 21 03 24" src="https://github.com/user-attachments/assets/aa58d6e5-1024-4441-b5cb-b1975f892b4e" />
+<img width="360" height="330" alt="Screenshot 2026-12-14 at 21 03 34" src="https://github.com/user-attachments/assets/56079029-210f-4385-b7fd-e8598251162f" />
+<img width="360" height="330" alt="Screenshot 2026-12-14 at 21 03 47" src="https://github.com/user-attachments/assets/af0f7e53-67a8-460d-b052-3d98ec5f9d4e" />
+
+
 ## Fitur
 
 - Cari lewat kanji, kana, romaji, bahasa Indonesia, atau bahasa Inggris
@@ -43,7 +48,7 @@ Utils/       pengolahan teks Jepang
    (centang *Copy items if needed* dan target aplikasi).
 3. Tekan **⌘ R**.
 
-`kamus.sqlite` tidak disimpan di git karena ukurannya melebihi batas 100 MB GitHub jadi silahkan buat sendiri jika ingin menggunakan repository ini.
+`kamus.sqlite` tidak disimpan di git karena ukurannya melebihi batas 100 MB GitHub.
 
 ## Sumber data
 
